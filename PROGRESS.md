@@ -1,6 +1,6 @@
 # ECE 155 CSTR pH-Control Website: Progress Log
 
-**NEXT STEP:** Step 3 QA. Run `cd docs && python3 -m http.server 8155` and open http://localhost:8155/. The site has NOT been checked in a browser yet. Check: console errors, that the 3D viewer loads STLs + pcb.glb (STL orientation: the -90deg X rotation in js/viewer.js may need changing), diagram clicks, lightbox, mobile width, dark mode. Then remove the unused hidden #pcb-placeholder div.
+**NEXT STEP:** Build and QA are DONE. Remaining work is user content only: fill the [TODO]s listed under 'Open TODOs for the user', drop the report PDF into docs/assets/report/, then push and enable GitHub Pages (serve from /docs).
 
 **DEPLOY ROOT = `docs/`** (set GitHub Pages to serve /docs). The repo root holds the private sources (proposal PDF with emails) and must not be served.
 
@@ -20,7 +20,7 @@ Python tools are in a scratch venv (`/private/tmp/claude-501/s/515969743902/scra
 - [x] 2.7 Demo video placeholder + photo gallery
 - [x] 2.8 Firmware excerpt (NO firmware in folder, so placeholder)
 - [x] 2.9 Team & acknowledgments
-- [ ] 3 Final QA (a11y, responsive, links), run `python3 -m http.server`
+- [x] 3 Final QA (a11y, responsive, links), run `python3 -m http.server`
 
 ## Source of truth (Step 1 findings)
 Documents in folder:
@@ -65,3 +65,4 @@ Data: none. Firmware: none (`ph_cstr_controller.ino` referenced but not present)
 - Firmware: Prism loaded with a [TODO] code block, plus a table of documented serial commands. No code was invented.
 - Number discipline: iset 0.35 / kp 0.3 are shown only as literal Demo Day commands, not as gains. All measured cells are [TODO] with status "Not yet reported". "Final pH 7.59" (from a photo) was deliberately not used.
 - Extra TODOs: confirm the Drive video is shared as "anyone with link"; confirm the report describes the acid-pump architecture (M3 text still says base pump); confirm DS18B20 is in the final build; explain what `iset` sets; write the PCB description; add report section numbers.
+- Step 3 QA (Chrome, dark mode, 1456px + 390px iframe): no console errors. The reactor STL loads upright (the -90deg X rotation is correct) and the PCB GLB loads. Diagram click/keyboard state works; the lightbox and gallery work; 4 report links. Fixes made: diagram label collisions, stirrer wired to the CSTR, OLED connected to the controller, camera framing 0.8, firmware grid overflow on mobile (Prism pre specificity), ?v=2 cache-busting on CSS/JS, and evidence tags reworded ("Runs on hardware", baseline "[TODO: confirm it was run]") so nothing implies results that aren't documented. Removed the unused PCB placeholder. Light mode was not visually checked (same CSS variables).

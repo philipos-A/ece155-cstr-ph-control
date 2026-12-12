@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.1.0/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.1.0/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -214,7 +214,7 @@
       </article>
       <article class="ctrl ctrl-main">
         <h3>PI control (final)</h3>
-        <p class="tag">Measured on hardware &middot; continuous reactor</p>
+        <p class="tag">Runs on hardware &middot; continuous reactor</p>
         <p>Each control window, the controller compares measured pH with the setpoint and sets the vinegar pump's on-fraction. If pH is above target it adds more acid; the integral term removes the steady offset caused by the continuous base feed. The control window was set longer than the probe delay, and the gains were tuned conservatively.</p>
         <dl class="params">
           <div><dt>Kp</dt><dd>[TODO]</dd></div>
@@ -226,14 +226,14 @@
       </article>
       <article class="ctrl">
         <h3>Controller off (baseline)</h3>
-        <p class="tag">Measured on hardware</p>
+        <p class="tag">Hardware test &middot; [TODO: confirm it was run]</p>
         <p>The disturbance test is repeated with the controller off, to compare the closed-loop response against the uncontrolled reactor. [TODO: result.]</p>
         <p class="small">The proposal also listed comparing standard PID with a gain-scheduled controller if time allowed. [TODO: state whether this was tested.]</p>
       </article>
     </div>
 
     <h2 class="mt">Benchmark against our objectives</h2>
-    <p class="sub">All tests are physical experiments on the reactor; none of these results are simulated. The noise test injects noise into the pH reading in software, on hardware. Original targets were tentative (Milestone 1). The Demo Day targets used absolute times instead of residence-time multiples, as our fallback plan allowed.</p>
+    <p class="sub">Every objective is evaluated by a physical experiment on the reactor; nothing here is simulated. The noise test injects noise into the pH reading in software, on hardware. Original targets were tentative (Milestone 1). The Demo Day targets used absolute times instead of residence-time multiples, as our fallback plan allowed.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark table">
     <table class="bench">
       <thead>
@@ -329,8 +329,8 @@
   </div>
 </footer>
 
-<script src="js/main.js" defer></script>
-<script type="module" src="js/viewer.js"></script>
+<script src="js/main.js?v=2" defer></script>
+<script type="module" src="js/viewer.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-c.min.js" defer></script>
