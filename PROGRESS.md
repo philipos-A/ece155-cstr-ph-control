@@ -1,6 +1,6 @@
 # ECE 155 CSTR pH-Control Website: Progress Log
 
-**NEXT STEP:** LIVE at https://phcstr.pages.dev (Cloudflare Pages, redeploy with `npx wrangler@4 pages deploy docs --project-name phcstr --branch main`; GitHub Pages mirror still up). Report PDF is on the site (built from src-assets/Team9_Final_Report.docx with LibreOffice). Remaining: report Section 7.3 bracket (was a continuous breadboard run saved?) and the "Amber brackets" note in Section 1; "Final report draft" footer; YouTube link. A stray Cloudflare Worker named "phcstr" (workers.dev subdomain "155--ite") was auto-created by wrangler; ask the user before deleting it.
+**NEXT STEP:** LIVE at https://phcstr.pages.dev (Cloudflare Pages, redeploy with `npx wrangler@4 pages deploy docs --project-name phcstr --branch main`; GitHub Pages mirror still up). Report PDF is on the site (built from src-assets/Team9_Final_Report.docx with LibreOffice). Report: all brackets filled, red highlights removed, footer says "Final report". Videos embedded. Stray Worker "phcstr" deleted (user approved); the account workers.dev subdomain "155--ite" remains (rename in dashboard if wanted).
 
 **DEPLOY ROOT = `docs/`** (set GitHub Pages to serve /docs). The repo root holds the private sources (proposal PDF with emails) and must not be served.
 

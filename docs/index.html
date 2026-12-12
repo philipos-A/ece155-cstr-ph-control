@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.1.0/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.1.0/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -301,9 +301,16 @@
 <section id="gallery">
   <div class="wrap">
     <h2>Demo and build</h2>
-    <div class="video-slot">
-      <!-- TODO: replace with <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Final demo video" allowfullscreen loading="lazy"></iframe> -->
-      <p><strong>Final demonstration video</strong><br>[TODO: YouTube link]</p>
+    <p class="sub">The PCB assembly failed on Demo Day, so there is no video of the final system. These two breadboard tests show how far it got.</p>
+    <div class="video-grid">
+      <figure>
+        <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/paK8r96sSHo" title="Test 1: breadboard component and sensor check" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <figcaption><strong>Test 1.</strong> The breadboard with the pumps and some base and acid solution in cups, checking that each component works and the sensors respond.</figcaption>
+      </figure>
+      <figure>
+        <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/OGog6t_FEfg" title="Test 2: printed parts, pump actuation and live OLED readings" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <figcaption><strong>Test 2.</strong> Most of the 3D-printed parts in place, with the pump actuating and live pH readings on the OLED. Still on the breadboard.</figcaption>
+      </figure>
     </div>
     <p class="small">Earlier clip: <a href="[link removed]">first integrated dosing demo (Milestone 2, Google Drive)</a>.</p>
 
@@ -421,9 +428,9 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=13" defer></script>
-<script src="js/sim.js?v=13" defer></script>
-<script type="module" src="js/viewer.js?v=13"></script>
+<script src="js/main.js?v=14" defer></script>
+<script src="js/sim.js?v=14" defer></script>
+<script type="module" src="js/viewer.js?v=14"></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-c.min.js" defer></script>
