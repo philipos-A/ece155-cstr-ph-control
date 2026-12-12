@@ -206,3 +206,18 @@ pre code { background: none; padding: 0; }
 .sim-p output { font-family: var(--mono); font-weight: 400; color: var(--accent); white-space: nowrap; }
 .sim-p input { width: 100%; accent-color: var(--accent); }
 .sim-p .small { display: block; font-size: .8rem; }
+/* Assembly */
+.asm-controls { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--muted); }
+.asm-controls[hidden] { display: none; }
+.asm-controls input[type=range] { width: 140px; accent-color: var(--accent); }
+.asm-controls .chk { margin-left: 10px; color: var(--text); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+.label-layer { position: absolute; inset: 0; pointer-events: none; }
+.label-layer.hide .part-label { display: none; }
+.part-label { pointer-events: auto; font: 600 11.5px var(--font); color: var(--text); background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: 6px; padding: 3px 7px; white-space: nowrap; cursor: pointer; transform: translateX(50%); }
+.part-label.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.asm-legend { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.asm-legend[hidden] { display: none; }
+.asm-legend button { font: .85rem var(--font); color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.asm-legend button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.label-layer.dense .part-label:not(.on) { display: none; }
+.part-label.left { transform: translateX(-50%); border-left: 1px solid var(--line); border-right: 2px solid var(--accent); }

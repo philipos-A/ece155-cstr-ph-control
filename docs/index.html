@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.1.0/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.1.0/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=9">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -156,12 +156,13 @@
 <section id="models" class="band">
   <div class="wrap">
     <h2>3D models</h2>
-    <p class="sub">Our CAD parts, from the STL exports. Drag to orbit, scroll or pinch to zoom, right-drag to pan.</p>
+    <p class="sub">Every part we designed, put together. Drag to orbit, scroll or pinch to zoom, right-drag to pan. Use the slider to pull the parts apart, and select a label or a name in the list to highlight a part. Labels hide when the parts are pushed together; a highlighted part keeps its label.</p>
     <div class="viewer-bar">
       <label for="model-select">Model</label>
       <select id="model-select">
+        <option value="assembly" selected>Full assembly (all parts + PCB)</option>
         <optgroup label="Reactor">
-          <option value="assets/models/reactor-body.stl" selected>Reactor body</option>
+          <option value="assets/models/reactor-body.stl">Reactor body</option>
           <option value="assets/models/lid2-the-lid.stl">Lid (v2)</option>
           <option value="assets/models/lid2-the-chimney.stl">Lid chimney (v2)</option>
           <option value="assets/models/stirring.stl">Stirring impeller</option>
@@ -184,10 +185,18 @@
         </optgroup>
       </select>
       <button type="button" class="btn btn-ghost btn-sm" id="reset-view">Reset view</button>
+      <span class="asm-controls" id="asm-controls">
+        <label for="explode">Assembled</label>
+        <input type="range" id="explode" min="0" max="1" step="0.01" value="1">
+        <label for="explode">Exploded</label>
+        <label class="chk"><input type="checkbox" id="show-labels" checked> Labels</label>
+      </span>
     </div>
     <div class="viewer" id="viewer" aria-label="Interactive 3D model viewer">
       <p class="viewer-status" id="viewer-status" role="status">Loading model...</p>
     </div>
+    <p class="small">Approximate assembly built from the individual STL exports (the parts were exported in separate coordinate frames, so small parts are placed by eye from our section view). The stainless shaft was bought, not printed, and is drawn for reference.</p>
+    <ul class="asm-legend" id="asm-legend" aria-label="Parts in the assembly"></ul>
   </div>
 </section>
 
@@ -401,9 +410,9 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=6" defer></script>
-<script src="js/sim.js?v=6" defer></script>
-<script type="module" src="js/viewer.js?v=6"></script>
+<script src="js/main.js?v=9" defer></script>
+<script src="js/sim.js?v=9" defer></script>
+<script type="module" src="js/viewer.js?v=9"></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-c.min.js" defer></script>
