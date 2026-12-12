@@ -38,7 +38,7 @@ Key facts (use ONLY these):
 - Objectives (M1 tentative): (1) Steady-state: mean err <0.05 pH, RMS <0.1 pH over 10-min window; (2) Disturbance: peak <0.5 pH, recover to ±0.1 within 2 residence times, step +25%, compare controller off; (3) Setpoint response: settle ±0.1 within 2 τ, overshoot <0.2 pH, steps 5.0→5.5 & 6.0→6.5; (4) Noise: RMS increase <50% at ±0.1 pH injected noise; (5) Repeatability: spread <20% of mean over 3 trials.
 - Demo Day updated targets: Regulation RMS < 0.10 (5-min window); Disturbance peak < 0.5, recovery < 10 min; Noise ±0.1 injected.
 - **NO measured closed-loop results, final Kp/Ki, residence time, flow rates, raw data, or firmware exist in the folder.** M3 §C "Initial control experimenting" is blank.
-- Video 1 (M2, first integrated dosing demo): [link removed]
+- Video 1 (M2 first integrated dosing demo) is the same clip as YouTube Test 1 (paK8r96sSHo). Do not link the Google Drive copy (user request).
 
 ## Inventory
 STLs (all < 5 MB, so no decimation needed): `Bearing cap.stl` 0.57 MB, `body-lid gasket.stl` 0.25, `CSTR Housing.stl` 0.19, `downgasket.stl` 0.58, `HBase.stl` 0.14, `HLid.stl` 0.04, `inner bearing lid gasket.stl` 0.48, `Lid2_The Chimney.stl` 0.13, `Lid2_The Lid.stl` 0.66, `Motor Coupler.stl` 0.08, `outer bearing lid gasket.stl` 0.38, `Reactor_Body.stl` 1.49, `Stirring.stl` 1.16.
