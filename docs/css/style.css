@@ -221,3 +221,4 @@ pre code { background: none; padding: 0; }
 .asm-legend button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .label-layer.dense .part-label:not(.on) { display: none; }
 .part-label.left { transform: translateX(-50%); border-left: 1px solid var(--line); border-right: 2px solid var(--accent); }
+.asm-controls { flex-wrap: wrap; max-width: 100%; } @media (max-width: 760px) { .asm-controls { width: 100%; } .asm-controls input[type=range] { flex: 1; min-width: 100px; } }
