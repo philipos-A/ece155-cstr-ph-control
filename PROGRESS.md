@@ -1,0 +1,57 @@
+# ECE 155 CSTR pH-Control Website: Progress Log
+
+**NEXT STEP:** Step 2.0: copy assets into `assets/` (STLs, gallery images), then build the `index.html` skeleton + `css/style.css`.
+
+Due: Sat 2026-12-12, 11:59 p.m. ET. Plain static HTML/CSS/JS, no build step, GitHub Pages. CDN: cdn.jsdelivr.net (three.js, Plotly, Prism).
+Python tools are in a scratch venv (`/private/tmp/claude-501/s/515969743902/scratchpad/venv`, has pypdf, pillow, trimesh, numpy, fast-simplification). If it's gone, recreate it with `python3 -m venv <dir> && <dir>/bin/pip install pypdf pillow trimesh numpy`. System pip is PEP-668 locked.
+
+## Checklist
+- [x] Step 0: git init, initial commit, PROGRESS.md
+- [x] Step 1: read docs + inventory (below)
+- [ ] 2.0 Asset copy (STLs to `assets/models/`, images to `assets/img/`)
+- [ ] 2.1 Hero + nav + footer (report link x3)
+- [ ] 2.2 Why feedback control
+- [ ] 2.3 Hardware: clickable SVG block diagram
+- [ ] 2.4 3D viewer (three.js + OrbitControls + STL dropdown)
+- [ ] 2.5 PCB STEP to GLB in the same viewer (or a styled placeholder)
+- [ ] 2.6 Controllers & results (benchmark table; no raw data exists)
+- [ ] 2.7 Demo video placeholder + photo gallery
+- [ ] 2.8 Firmware excerpt (NO firmware in folder, so placeholder)
+- [ ] 2.9 Team & acknowledgments
+- [ ] 3 Final QA (a11y, responsive, links), run `python3 -m http.server`
+
+## Source of truth (Step 1 findings)
+Documents in folder:
+- `ECE 155 Project Proposal (5).pdf`: 46 pages. It holds the Proposal (p1-2), Milestone 1 (p3-21, 10/5), Milestone 2 (p22-32, 11/4), Milestone 3 (p33-43, 12/1), and **Demo Day Instructions (p44-46)**.
+- `ECE155_Final_Submission_Guidelines_Fall2026.docx`: the website must have a clearly visible working report link. Suggested content: system/motivation, hardware, controllers + performance differences, photos/video, team/acks. It must keep physical vs simulated results distinct and stay consistent with the report.
+
+Key facts (use ONLY these):
+- Team: Philipos Alebachew (hardware/circuit assembly, component testing, firmware support, ran first integrated demo), Karis Ka (hardware/circuits, Arduino firmware, wrote test + first-demo firmware), Asaf Balaga (hardware design, procurement/integration, 3D CAD of tank + stirrer). Team 09.
+- Plant: CSTR, 2 L chamber (M1-M3; proposal said 500 mL). Vinegar (acetic acid) + sodium bicarbonate. Overflow keeps V constant. Residence time τ = V/(q_a+q_b). Operating range pH 5.0-6.5 (titration curve less steep than near neutral).
+- Sensors: DFRobot SEN0161-V2 analog pH kit, DS18B20 temperature (slope compensation). Probe modelled as first-order lag + delay. Probe read 0.25-0.5 pH low before rinse-and-blot + recalibration procedure.
+- Controller HW: Arduino Nano; 0.96" SSD1306 OLED; serial 115200 baud for setpoint/commands/logging; 12 V 5 A supply + 5 V buck. Custom carrier PCB (user statement; STEP = `PCB21.step`).
+- **ARCHITECTURE CHANGE:** M1-M3 text says the *base* pump (MOSFET) is the control input and acid is constant via the motor driver. The final system (user brief + Demo Day p44-45) is: **the PI controller drives the vinegar (acid) pump via MOSFET PWM; the NaHCO3 base pump (knob, NORMAL / +25%) and stirrer run at constant speed; the disturbance is base +25%** ("pH rises and the acid percentage goes up"). The site uses the FINAL architecture. The old M1/M2 diagrams (in the gallery) are captioned as earlier architecture.
+- Controllers: M1 plan = proportional/threshold, then PI/PID; M2/M3 = PI (integral removes steady-state error from continuous feed; control window longer than probe delay; conservative gains). Implemented & tested: threshold batch dosing demo (cup, not reactor; reached target, OLED "TARGET REACHED", Final pH 7.59 visible in photo). Final: PI, `mode pi`.
+- Demo Day settings: `sp 6.0`, `iset 0.35`, `mode pi`; if oscillating, `kp 0.3`. Commands: enterph/calph/exitph (2-pt cal pH 7 & 4), test dist, noise 0.1, stop, clear, status. FAULT handling. RMS window = 5 min.
+- Objectives (M1 tentative): (1) Steady-state: mean err <0.05 pH, RMS <0.1 pH over 10-min window; (2) Disturbance: peak <0.5 pH, recover to ±0.1 within 2 residence times, step +25%, compare controller off; (3) Setpoint response: settle ±0.1 within 2 τ, overshoot <0.2 pH, steps 5.0→5.5 & 6.0→6.5; (4) Noise: RMS increase <50% at ±0.1 pH injected noise; (5) Repeatability: spread <20% of mean over 3 trials.
+- Demo Day updated targets: Regulation RMS < 0.10 (5-min window); Disturbance peak < 0.5, recovery < 10 min; Noise ±0.1 injected.
+- **NO measured closed-loop results, final Kp/Ki, residence time, flow rates, raw data, or firmware exist in the folder.** M3 §C "Initial control experimenting" is blank.
+- Video 1 (M2, first integrated dosing demo): [link removed]
+
+## Inventory
+STLs (all < 5 MB, so no decimation needed): `Bearing cap.stl` 0.57 MB, `body-lid gasket.stl` 0.25, `CSTR Housing.stl` 0.19, `downgasket.stl` 0.58, `HBase.stl` 0.14, `HLid.stl` 0.04, `inner bearing lid gasket.stl` 0.48, `Lid2_The Chimney.stl` 0.13, `Lid2_The Lid.stl` 0.66, `Motor Coupler.stl` 0.08, `outer bearing lid gasket.stl` 0.38, `Reactor_Body.stl` 1.49, `Stirring.stl` 1.16.
+PCB: `PCB21.step` 10.6 MB.
+Photos: none as loose files. 10 unique images embedded in the PDF (extracted to scratch `pdfimg/`): block diagram (M1 Fig 1), hardware loop diagram (Fig 2), 2D tank sketch (Fig 3), CAD render (Fig 4), OLED "TARGET REACHED" breadboard (Fig 5), breadboard+buck (Fig 6), cup dosing setup w/ pump+probe (Fig 7/video still), plus an email screenshot + training confirmation (NOT for the site: personal info).
+Data: none. Firmware: none (`ph_cstr_controller.ino` referenced but not present). Videos: none locally (Drive link above). Final report PDF: **not present**, so link to `assets/report/ECE155_CSTR_Final_Report.pdf`.
+
+## Open TODOs for the user
+- Add final report PDF at `assets/report/ECE155_CSTR_Final_Report.pdf`.
+- Measured results for every objective (+ trials), final Kp/Ki/sample period/control window, residence time, flow rates.
+- Logged CSV data (would enable Plotly charts).
+- `ph_cstr_controller.ino` for the firmware section.
+- YouTube demo video link; photos of the final assembled reactor + custom PCB.
+- Privacy: the proposal PDF in the repo root contains student emails. Don't deploy it publicly (consider removing it from the repo before pushing to GitHub Pages).
+- Confirm the reactor volume (2 L per milestones) and acknowledgments list.
+
+## Log
+- Step 0/1: git init (nested repo; the home dir is also a git repo), initial commit of source files. Read both docs, extracted images, wrote this file.
