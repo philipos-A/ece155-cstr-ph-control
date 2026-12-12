@@ -186,9 +186,9 @@
     if (scenario === "dist") {
       [["pi", "PI (final)"], ["open", "Open loop, duty held"], ["bang", "On/off (bang)"]].forEach(function (k) {
         var d = m.dist[k[0]];
-        rows += "<tr><th scope='row'>" + k[1] + "</th><td>" + fmt(Math.abs(d.peak), 2) + " pH</td><td>" + (d.rec === 0 ? "never left band" : mins(d.rec)) + "</td><td>" + verdict(Math.abs(d.peak) < 0.5 && d.rec != null && d.rec < 600) + "</td></tr>";
+        rows += "<tr><th scope='row'>" + k[1] + "</th><td>" + fmt(Math.abs(d.peak), 2) + " pH</td><td>" + (d.rec === 0 ? "never left band" : mins(d.rec)) + "</td><td>" + verdict(Math.abs(d.peak) < 0.5 && d.rec != null && d.rec < 2 * tau * 60) + "</td></tr>";
       });
-      box.innerHTML = "<table class='bench sim-tab'><caption>Simulated disturbance test: base feed +" + document.getElementById("sp-dist").value + "% at t = 5 min</caption><thead><tr><th scope='col'>Controller</th><th scope='col'>Peak deviation</th><th scope='col'>Recovery (&plusmn;0.1 held 30 s)</th><th scope='col'>vs. target (peak &lt; 0.5, &lt; 10 min)</th></tr></thead><tbody>" + rows + "</tbody></table>";
+      box.innerHTML = "<table class='bench sim-tab'><caption>Simulated disturbance test: base feed +" + document.getElementById("sp-dist").value + "% at t = 5 min</caption><thead><tr><th scope='col'>Controller</th><th scope='col'>Peak deviation</th><th scope='col'>Recovery (&plusmn;0.1 held 30 s)</th><th scope='col'>vs. target (peak &lt; 0.5, recovery &lt; 2&tau; = " + fmt(2 * tau, 0) + " min)</th></tr></thead><tbody>" + rows + "</tbody></table>";
     } else if (scenario === "noise") {
       var a = m.reg, b = m.regN, inc = a && b ? (b.rms / a.rms - 1) * 100 : null;
       box.innerHTML = "<table class='bench sim-tab'><caption>Simulated regulation test (firmware 'test reg': settle 2 min in band, record 10 min), true pH</caption><thead><tr><th scope='col'>Injected noise</th><th scope='col'>Mean error</th><th scope='col'>RMS error</th></tr></thead><tbody>" +

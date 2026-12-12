@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.1.0/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.1.0/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -71,7 +71,7 @@
       </div>
       <div>
         <h3>The reactor is slow and delayed</h3>
-        <p>New liquid takes time to mix through the tank, and the probe measures only one spot and responds over several seconds. Over a few residence times the tank behaves like a first-order system.</p>
+        <p>New liquid takes time to mix through the tank, and the probe measures only one spot and responds over several seconds. Each acid pulse shows up at the probe only after a delay, which a step test would need to measure.</p>
       </div>
       <div>
         <h3>Conditions keep changing</h3>
@@ -229,7 +229,7 @@
       </article>
       <article class="ctrl ctrl-main">
         <h3>PI control (<code>mode pi</code>, final)</h3>
-        <p class="tag">Runs on hardware &middot; continuous reactor</p>
+        <p class="tag">Ran on the breadboard &middot; not tested in the reactor</p>
         <p class="eq">e = pH &minus; pH<sub>sp</sub><br>u = K<sub>p</sub>e + K<sub>i</sub>&Sigma;e&Delta;t<br>0 &le; u &le; 1</p>
         <p>The proportional term reacts to the current error. The integral term builds up the steady acid flow needed to cancel the base feed, which removes steady-state error. Anti-windup stops the integral from growing while the pump is fully on or fully off.</p>
         <dl class="params">
@@ -238,7 +238,7 @@
           <div><dt>Control window</dt><dd>10 s</dd></div>
           <div><dt>pH averaging</dt><dd>10 &times; 200 ms</dd></div>
         </dl>
-        <p class="small">Firmware defaults (integral time K<sub>p</sub>/K<sub>i</sub> = 250 s). On Demo Day, <code>iset 0.35</code> preloaded the integral term so PI started at 35% duty. If pH oscillated, the fallback was <code>kp 0.3</code>.</p>
+        <p class="small">Firmware defaults (integral time K<sub>p</sub>/K<sub>i</sub> = 250 s). Our Demo Day plan used <code>iset 0.35</code> to preload the integral term so PI would start at 35% duty, with <code>kp 0.3</code> as the fallback if pH oscillated. Report Section 5.</p>
       </article>
       <article class="ctrl">
         <h3>Open loop (<code>mode open</code>)</h3>
@@ -248,8 +248,19 @@
       </article>
     </div>
 
+    <h2 class="mt">What we measured</h2>
+    <p class="sub">Our only recorded hardware data is the Milestone 2 batch test: the Nano dosed sodium bicarbonate into a cup of water (no inflow or overflow) toward a displayed target of pH 7.70. We read the OLED every 4 s from 10 to 42 s of the test video.</p>
+    <dl class="params batch-stats">
+      <div><dt>Screen readings</dt><dd>9</dd></div>
+      <div><dt>Range</dt><dd>7.54 to 7.59</dd></div>
+      <div><dt>Mean error</dt><dd>&minus;0.144 pH</dd></div>
+      <div><dt>RMS error</dt><dd>0.145 pH</dd></div>
+      <div><dt>Spread (std. dev.)</dt><dd>0.017 pH</dd></div>
+    </dl>
+    <p class="small">Every reading stayed below the target, so this shows a steady offset with little short-term variation. It does not show accuracy against a reference buffer or closed-loop behavior in the reactor. Report Section 7.1.</p>
+
     <h2 class="mt">Benchmark against our objectives</h2>
-    <p class="sub">The firmware computes every metric on the board (<code>test reg</code>, <code>test dist</code>, <code>step X</code>, <code>noise A</code>). <strong>The reactor was disassembled before we logged these tests, so we have no hardware measurements.</strong> The last column shows what the simulation below predicts, with clearly assumed plant parameters.</p>
+    <p class="sub">The final sketch runs every test on the board (<code>test reg</code>, <code>test dist</code>, <code>step X</code>, <code>noise A</code>). <strong>On Demo Day (December 8) the assembly on our custom PCB failed, and we could not isolate the fault in time. The PCB had not been tested on its own first. No continuous-flow test was completed.</strong> Report Sections 7.2 and 8.3. The last column is a supplementary simulation with assumed plant parameters, not a result.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark table">
     <table class="bench">
       <thead>
@@ -257,16 +268,16 @@
       </thead>
       <tbody>
         <tr><th scope="row">Steady-state regulation</th><td>Mean and RMS error at pH 6.0 against a constant base feed (2 min settled, then 10 min recorded)</td><td>|mean| &lt; 0.05 pH, RMS &lt; 0.10 pH</td><td><span class="st">Not tested</span></td><td id="simb-reg" class="sim-cell">computing...</td></tr>
-        <tr><th scope="row">Disturbance rejection</th><td>Peak deviation; recovery back within &plusmn;0.1 pH (held 30 s) after the base feed steps up 25%</td><td>Peak &lt; 0.5 pH, recovery &lt; 10 min</td><td><span class="st">Not tested</span></td><td id="simb-dist" class="sim-cell">computing...</td></tr>
-        <tr><th scope="row">Setpoint response</th><td>Overshoot and settling (&plusmn;0.1 held 30 s), step 6.0&rarr;6.5</td><td>Overshoot &lt; 0.2 pH, settle within 2 residence times</td><td><span class="st">Not tested</span></td><td id="simb-step" class="sim-cell">computing...</td></tr>
+        <tr><th scope="row">Disturbance rejection</th><td>Peak deviation; recovery back within &plusmn;0.1 pH (held 30 s) after the base feed steps up 25%</td><td>Peak &lt; 0.5 pH, recovery &lt; 2&tau;</td><td><span class="st">Not tested</span></td><td id="simb-dist" class="sim-cell">computing...</td></tr>
+        <tr><th scope="row">Setpoint response</th><td>Overshoot and settling (&plusmn;0.1 held 30 s), steps 5.0&rarr;5.5 and 6.0&rarr;6.5</td><td>Overshoot &lt; 0.2 pH, settling &lt; 2&tau;</td><td><span class="st">Not tested</span></td><td id="simb-step" class="sim-cell">computing...</td></tr>
         <tr><th scope="row">Noise robustness</th><td>RMS error of the true pH with &plusmn;0.1 pH noise injected into the reading the controller sees</td><td>&lt; 50% RMS increase</td><td><span class="st">Not tested</span></td><td id="simb-noise" class="sim-cell">computing...</td></tr>
-        <tr><th scope="row">Repeatability</th><td>Spread of each metric over 3 trials (<code>run N</code>)</td><td>&lt; 20% of the mean</td><td><span class="st">Not tested</span></td><td class="sim-cell">Not meaningful in a deterministic model</td></tr>
+        <tr><th scope="row">Repeatability</th><td>Sample standard deviation of each metric over 3 runs (<code>run N</code>)</td><td>&lt; 20% of the mean magnitude</td><td><span class="st">Not tested</span></td><td class="sim-cell">Not meaningful in a deterministic model</td></tr>
       </tbody>
     </table>
     </div>
 
     <h2 class="mt">Simulation: how it would have behaved</h2>
-    <p class="sim-badge">Simulated, not measured</p>
+    <p class="sim-badge">Simulated, not measured &middot; supplementary</p>
     <p class="sub">The controller below is our firmware logic, ported line by line: 10-bit ADC readings averaged over 2 s, noise injected after averaging, the PI update with anti-windup, time-proportioned pump pulses, and the same test metrics. The reactor is a model, and every plant number is an assumption you can change.</p>
     <div class="sim-tabs" role="tablist" aria-label="Simulation scenario">
       <button type="button" role="tab" aria-selected="true" data-s="dist">Disturbance rejection</button>
@@ -282,7 +293,7 @@
       <button type="button" class="btn btn-ghost btn-sm" id="sim-reset">Reset to defaults</button>
     </details>
     <p class="note"><strong>Model:</strong> a perfectly mixed tank at constant volume (the overflow), tracking total acetate, total carbonate, and sodium. pH comes from the charge balance with pK<sub>a</sub> 4.76 (acetic acid), 6.35 and 10.33 (carbonic acid) at 25 &deg;C. The probe is a first-order lag plus dead time. CO&#8322; escaping as bubbles is ignored, temperature is constant, and the flows and concentrations were never measured. Treat the curves as how the control logic behaves on a reasonable plant, not as results from our reactor.</p>
-    <p class="note">Full analysis is in the <a href="assets/report/ECE155_CSTR_Final_Report.pdf">final report</a>. [TODO: add section numbers, e.g. "Section 7".]</p>
+    <p class="note">The simulation is supplementary to the <a href="assets/report/ECE155_CSTR_Final_Report.pdf">final report</a>. Objectives are in report Section 3, modeling in Section 4, controller design in Section 5, and results in Section 7.</p>
   </div>
 </section>
 
@@ -392,11 +403,11 @@
   <div class="wrap">
     <h2>Team</h2>
     <div class="team-grid">
-      <div><h3>Philipos Alebachew</h3><p>Hardware and circuit assembly, component testing, and firmware support. Set up and ran the first integrated demo experiment.</p></div>
-      <div><h3>Karis Ka</h3><p>Hardware and circuits, Arduino firmware. Wrote the firmware used to test each sensor and actuator and to run the first demo.</p></div>
-      <div><h3>Asaf Balaga</h3><p>Hardware design, component procurement and integration, 3D modeling. Designed the reactor tank and stirrer assembly in CAD.</p></div>
+      <div><h3>Philipos Alebachew</h3><p>Assembled and tested the electronics, supported firmware development, designed the PCB and this website, and set up and ran the first integrated dosing experiment.</p></div>
+      <div><h3>Karis Ka</h3><p>Assembled and tested the electronics, and wrote the Arduino programs for component testing and the first integrated dosing demonstration.</p></div>
+      <div><h3>Asaf Balaga</h3><p>Assembled and tested the electronics, designed the assembly, procured components, worked on integration, and modeled the mechanical parts in CAD.</p></div>
     </div>
-    <p class="small">All three members split the component testing and wired the integrated circuit together. [TODO: update with final contributions to match the report.]</p>
+    <p class="small">All three members shared the reports, poster, system and component testing, and wiring of the integrated prototype.</p>
     <h3 class="mt-sm">Acknowledgments</h3>
     <p>Thanks to the ECE 155 course staff, the Active Learning Labs (ALL) for lab access and support, and the REEF for 3D printing. Our firmware uses the SSD1306Ascii library by Bill Greiman and the OneWire library by Paul Stoffregen, and stores calibration in the same format as the DFRobot pH library.</p>
   </div>
@@ -410,9 +421,9 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=12" defer></script>
-<script src="js/sim.js?v=12" defer></script>
-<script type="module" src="js/viewer.js?v=12"></script>
+<script src="js/main.js?v=13" defer></script>
+<script src="js/sim.js?v=13" defer></script>
+<script type="module" src="js/viewer.js?v=13"></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-c.min.js" defer></script>
