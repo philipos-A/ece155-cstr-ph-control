@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.1.0/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.1.0/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -156,7 +156,7 @@
 <section id="models" class="band">
   <div class="wrap">
     <h2>3D models</h2>
-    <p class="sub">Every part we designed, put together. Drag to orbit, scroll or pinch to zoom, right-drag to pan. Use the slider to pull the parts apart, and select a label or a name in the list to highlight a part. Labels hide when the parts are pushed together; a highlighted part keeps its label.</p>
+    <p class="sub">Our printed parts and the PCB, put together. Drag to orbit, scroll or pinch to zoom, right-drag to pan. Use the slider to pull the parts apart, and select a label or a name in the list to highlight a part. Labels hide when the parts are pushed together; a highlighted part keeps its label.</p>
     <div class="viewer-bar">
       <label for="model-select">Model</label>
       <select id="model-select">
@@ -224,8 +224,8 @@
     <div class="ctrl-grid">
       <article class="ctrl">
         <h3>On/off threshold (<code>mode bang</code>)</h3>
-        <p class="tag">Hardware: batch cup demo (Milestone 2)</p>
-        <p>If pH is more than 0.05 above the setpoint, run the acid pump at 50% duty; otherwise stop. This grew out of our first closed-loop test, where the Nano dosed a cup until the OLED showed "TARGET REACHED".</p>
+        <p class="tag">In firmware &middot; not tested on the reactor</p>
+        <p>If pH is more than 0.05 above the setpoint, run the acid pump at 50% duty; otherwise stop. It follows the idea of our first closed-loop test (Milestone 2), where an earlier sketch dosed a cup until the OLED showed "TARGET REACHED".</p>
       </article>
       <article class="ctrl ctrl-main">
         <h3>PI control (<code>mode pi</code>, final)</h3>
@@ -410,9 +410,9 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=9" defer></script>
-<script src="js/sim.js?v=9" defer></script>
-<script type="module" src="js/viewer.js?v=9"></script>
+<script src="js/main.js?v=10" defer></script>
+<script src="js/sim.js?v=10" defer></script>
+<script type="module" src="js/viewer.js?v=10"></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-c.min.js" defer></script>

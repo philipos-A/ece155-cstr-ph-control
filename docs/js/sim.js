@@ -172,7 +172,8 @@
     R.m = {
       dist: { pi: distTest(R.pi.log, D), open: distTest(R.open.log, D), bang: distTest(R.bang.log, D) },
       reg: regTest(R.clean.log, 0), regN: regTest(R.noisy.log, 0),
-      step: stepTest(R.step.log, 120, 1)
+      step: stepTest(R.step.log, 120, 1),
+      stepPeak: Math.max.apply(null, R.step.log.ph.map(function (y, i) { return R.step.log.t[i] >= 120 ? y - R.step.log.sp[i] : 0; }))
     };
     return R;
   }
@@ -196,7 +197,7 @@
         "<p class='small'>RMS increase with noise: <strong>" + (inc == null ? "n/a" : fmt(inc, 0) + "%") + "</strong> (target &lt; 50%). The no-noise RMS is set mostly by the 10-bit ADC step (about 0.03 pH), so the percentage is sensitive.</p>";
     } else {
       var st = m.step;
-      box.innerHTML = "<table class='bench sim-tab'><caption>Simulated setpoint step 6.0 &rarr; 6.5 (up: the controller can only stop acid and wait for the base feed)</caption><thead><tr><th scope='col'>Overshoot</th><th scope='col'>Settling (&plusmn;0.1 held 30 s)</th><th scope='col'>Target: settle &lt; 2&tau; = " + fmt(2 * tau, 0) + " min, overshoot &lt; 0.2</th></tr></thead><tbody><tr><td>" + fmt(st.os, 2) + " pH</td><td>" + mins(st.settle) + "</td><td>" + verdict(st.os < 0.2 && st.settle != null && st.settle / 60 < 2 * tau) + "</td></tr></tbody></table>";
+      box.innerHTML = "<table class='bench sim-tab'><caption>Simulated setpoint step 6.0 &rarr; 6.5 (up: the controller can only stop acid and wait for the base feed)</caption><thead><tr><th scope='col'>Overshoot (firmware, until settled)</th><th scope='col'>Settling (&plusmn;0.1 held 30 s)</th><th scope='col'>Highest pH over the full 50 min</th><th scope='col'>Target: settle &lt; 2&tau; = " + fmt(2 * tau, 0) + " min, overshoot &lt; 0.2</th></tr></thead><tbody><tr><td>" + fmt(st.os, 2) + " pH</td><td>" + mins(st.settle) + "</td><td>" + fmt(6.5 + m.stepPeak, 2) + " (" + (m.stepPeak > 0 ? "+" : "") + fmt(m.stepPeak, 2) + ")</td><td>" + verdict(st.os < 0.2 && st.settle != null && st.settle / 60 < 2 * tau) + "</td></tr></tbody></table><p class='small'>Like <code>step X</code> on the board, the test stops scoring once pH has held the band for 30 s. After that, the slow integral can still drift pH past 6.5, which the last column shows.</p>";
     }
     // benchmark table column
     function put(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
