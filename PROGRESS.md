@@ -1,6 +1,8 @@
 # ECE 155 CSTR pH-Control Website: Progress Log
 
-**NEXT STEP:** Step 2.0: copy assets into `assets/` (STLs, gallery images), then build the `index.html` skeleton + `css/style.css`.
+**NEXT STEP:** Step 3 QA. Run `cd docs && python3 -m http.server 8155` and open http://localhost:8155/. The site has NOT been checked in a browser yet. Check: console errors, that the 3D viewer loads STLs + pcb.glb (STL orientation: the -90deg X rotation in js/viewer.js may need changing), diagram clicks, lightbox, mobile width, dark mode. Then remove the unused hidden #pcb-placeholder div.
+
+**DEPLOY ROOT = `docs/`** (set GitHub Pages to serve /docs). The repo root holds the private sources (proposal PDF with emails) and must not be served.
 
 Due: Sat 2026-12-12, 11:59 p.m. ET. Plain static HTML/CSS/JS, no build step, GitHub Pages. CDN: cdn.jsdelivr.net (three.js, Plotly, Prism).
 Python tools are in a scratch venv (`/private/tmp/claude-501/s/515969743902/scratchpad/venv`, has pypdf, pillow, trimesh, numpy, fast-simplification). If it's gone, recreate it with `python3 -m venv <dir> && <dir>/bin/pip install pypdf pillow trimesh numpy`. System pip is PEP-668 locked.
@@ -8,16 +10,16 @@ Python tools are in a scratch venv (`/private/tmp/claude-501/s/515969743902/scra
 ## Checklist
 - [x] Step 0: git init, initial commit, PROGRESS.md
 - [x] Step 1: read docs + inventory (below)
-- [ ] 2.0 Asset copy (STLs to `assets/models/`, images to `assets/img/`)
-- [ ] 2.1 Hero + nav + footer (report link x3)
-- [ ] 2.2 Why feedback control
-- [ ] 2.3 Hardware: clickable SVG block diagram
-- [ ] 2.4 3D viewer (three.js + OrbitControls + STL dropdown)
-- [ ] 2.5 PCB STEP to GLB in the same viewer (or a styled placeholder)
-- [ ] 2.6 Controllers & results (benchmark table; no raw data exists)
-- [ ] 2.7 Demo video placeholder + photo gallery
-- [ ] 2.8 Firmware excerpt (NO firmware in folder, so placeholder)
-- [ ] 2.9 Team & acknowledgments
+- [x] 2.0 Asset copy (STLs to `assets/models/`, images to `assets/img/`)
+- [x] 2.1 Hero + nav + footer (report link x3)
+- [x] 2.2 Why feedback control
+- [x] 2.3 Hardware: clickable SVG block diagram
+- [x] 2.4 3D viewer (three.js + OrbitControls + STL dropdown)
+- [x] 2.5 PCB STEP to GLB in the same viewer (or a styled placeholder)
+- [x] 2.6 Controllers & results (benchmark table; no raw data exists)
+- [x] 2.7 Demo video placeholder + photo gallery
+- [x] 2.8 Firmware excerpt (NO firmware in folder, so placeholder)
+- [x] 2.9 Team & acknowledgments
 - [ ] 3 Final QA (a11y, responsive, links), run `python3 -m http.server`
 
 ## Source of truth (Step 1 findings)
@@ -55,3 +57,11 @@ Data: none. Firmware: none (`ph_cstr_controller.ino` referenced but not present)
 
 ## Log
 - Step 0/1: git init (nested repo; the home dir is also a git repo), initial commit of source files. Read both docs, extracted images, wrote this file.
+- Step 2 (all sections) done. Files: docs/index.html, docs/css/style.css, docs/js/main.js (diagram explanations + lightbox), docs/js/viewer.js (three@0.170.0 import map, STL+GLB, lazy load).
+- Design skill: design-taste-frontend. Read: engineering project page for graders; dials 5/3/5; Geist Sans/Mono via @fontsource on jsdelivr; one accent #b93d0b (dark #fb8a4c); auto light/dark; no em-dashes.
+- PCB: converted with `uv run --python 3.12 --with cascadio` (cascadio.step_to_glb, tol_linear 0.1) to docs/assets/models/pcb.glb (3.2 MB). It is in the viewer dropdown ("Electronics"), and the "View the PCB in 3D" button selects it.
+- STLs are all < 5 MB, so none were decimated. They were copied with kebab-case names.
+- Plotly is NOT loaded because no raw data exists. If CSVs arrive, add Plotly charts in #results.
+- Firmware: Prism loaded with a [TODO] code block, plus a table of documented serial commands. No code was invented.
+- Number discipline: iset 0.35 / kp 0.3 are shown only as literal Demo Day commands, not as gains. All measured cells are [TODO] with status "Not yet reported". "Final pH 7.59" (from a photo) was deliberately not used.
+- Extra TODOs: confirm the Drive video is shared as "anyone with link"; confirm the report describes the acid-pump architecture (M3 text still says base pump); confirm DS18B20 is in the final build; explain what `iset` sets; write the PCB description; add report section numbers.
