@@ -185,3 +185,24 @@ pre code { background: none; padding: 0; }
 .pcb-figs img { border-radius: var(--r); border: 1px solid var(--line); background: #fff; }
 @media (max-width: 860px) { .pcb-figs { grid-template-columns: 1fr; } }
 .hero-fig img { max-height: 72vh; width: auto; margin: 0 auto; }
+/* Simulation */
+.sim-badge { display: inline-block; font-family: var(--mono); font-size: .8rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 3px 10px; margin: 0 0 8px; }
+.sim-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+.sim-tabs button { font: 600 .92rem var(--font); color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 14px; cursor: pointer; }
+.sim-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.sim-chart { height: 460px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); margin: 10px 0 16px; padding: 6px; }
+@media (max-width: 760px) { .sim-chart { height: 400px; } }
+.sim-tab { min-width: 0; }
+.sim-tab caption { text-align: left; padding: 12px 16px 0; color: var(--muted); font-size: .88rem; }
+#sim-metrics { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow-x: auto; }
+#sim-metrics p { padding: 0 16px 12px; margin: 0; }
+.sim-cell { font-family: var(--mono); font-size: .86rem; }
+.st.ok { color: var(--text); border-color: var(--accent); }
+.st.no { color: var(--muted); border-style: dashed; }
+.sim-details { margin: 18px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 18px; }
+.sim-details summary { cursor: pointer; font-weight: 600; }
+.sim-params { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px 24px; margin: 16px 0; }
+.sim-p label { display: flex; justify-content: space-between; gap: 8px; font-size: .9rem; font-weight: 600; }
+.sim-p output { font-family: var(--mono); font-weight: 400; color: var(--accent); white-space: nowrap; }
+.sim-p input { width: 100%; accent-color: var(--accent); }
+.sim-p .small { display: block; font-size: .8rem; }

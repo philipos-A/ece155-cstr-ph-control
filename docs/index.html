@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.1.0/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.1.0/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=6">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -211,51 +211,69 @@
 <section id="results" class="band">
   <div class="wrap">
     <h2>Controllers we tried</h2>
+    <p class="sub">Our firmware has three control modes, all driving only the acid pump. Each uses the same 10 s window: the pump runs for u &times; 10 s, and pulses shorter than 250 ms are skipped.</p>
     <div class="ctrl-grid">
       <article class="ctrl">
-        <h3>Threshold dosing</h3>
-        <p class="tag">Measured on hardware &middot; batch cup, not the reactor</p>
-        <p>Our first closed-loop test (Milestone 2). The Nano read the pH of a cup of water and ran the pump until the target pH was reached, then the OLED showed "TARGET REACHED". It confirmed that the full sensor, controller, actuator, and display chain works end to end.</p>
+        <h3>On/off threshold (<code>mode bang</code>)</h3>
+        <p class="tag">Hardware: batch cup demo (Milestone 2)</p>
+        <p>If pH is more than 0.05 above the setpoint, run the acid pump at 50% duty; otherwise stop. This grew out of our first closed-loop test, where the Nano dosed a cup until the OLED showed "TARGET REACHED".</p>
       </article>
       <article class="ctrl ctrl-main">
-        <h3>PI control (final)</h3>
+        <h3>PI control (<code>mode pi</code>, final)</h3>
         <p class="tag">Runs on hardware &middot; continuous reactor</p>
-        <p>Each control window, the controller compares measured pH with the setpoint and sets the vinegar pump's on-fraction. If pH is above target it adds more acid; the integral term removes the steady offset caused by the continuous base feed. Anti-windup stops the integral from growing while the pump is fully on or fully off.</p>
         <p class="eq">e = pH &minus; pH<sub>sp</sub><br>u = K<sub>p</sub>e + K<sub>i</sub>&Sigma;e&Delta;t<br>0 &le; u &le; 1</p>
-        <p class="small">The acid pump then runs for u &times; 10 s in each 10 s window.</p>
+        <p>The proportional term reacts to the current error. The integral term builds up the steady acid flow needed to cancel the base feed, which removes steady-state error. Anti-windup stops the integral from growing while the pump is fully on or fully off.</p>
         <dl class="params">
-          <div><dt>Kp</dt><dd>[TODO]</dd></div>
-          <div><dt>Ki</dt><dd>[TODO]</dd></div>
+          <div><dt>Kp</dt><dd>0.50 duty/pH</dd></div>
+          <div><dt>Ki</dt><dd>0.002 duty/(pH&middot;s)</dd></div>
           <div><dt>Control window</dt><dd>10 s</dd></div>
-          <div><dt>pH averaging</dt><dd>2 s</dd></div>
+          <div><dt>pH averaging</dt><dd>10 &times; 200 ms</dd></div>
         </dl>
-        <p class="small">Demo Day commands: <code>sp 6.0</code>, <code>iset 0.35</code>, <code>mode pi</code>. If pH oscillated, the fallback was <code>kp 0.3</code>. [TODO: explain what <code>iset</code> sets.]</p>
+        <p class="small">Firmware defaults (integral time K<sub>p</sub>/K<sub>i</sub> = 250 s). On Demo Day, <code>iset 0.35</code> preloaded the integral term so PI started at 35% duty. If pH oscillated, the fallback was <code>kp 0.3</code>.</p>
       </article>
       <article class="ctrl">
-        <h3>Controller off (baseline)</h3>
-        <p class="tag">Hardware test &middot; [TODO: confirm it was run]</p>
-        <p>The disturbance test is repeated with the controller off, to compare the closed-loop response against the uncontrolled reactor. [TODO: result.]</p>
-        <p class="small">The proposal also listed comparing standard PID with a gain-scheduled controller if time allowed. [TODO: state whether this was tested.]</p>
+        <h3>Open loop (<code>mode open</code>)</h3>
+        <p class="tag">Baseline: "controller off"</p>
+        <p>Fixed acid duty (30% by default, or the duty PI was holding, via <code>hold</code>). The pump keeps running but nothing reacts to pH, so any disturbance shifts the tank to a new pH.</p>
+        <p class="small">A gain-scheduled controller was listed as a stretch goal in our proposal but was not implemented.</p>
       </article>
     </div>
 
     <h2 class="mt">Benchmark against our objectives</h2>
-    <p class="sub">Every objective is evaluated by a physical experiment on the reactor; nothing here is simulated. The noise test injects noise into the pH reading in software, on hardware. All metrics are computed live on the Arduino, shown on the OLED, and logged over serial. The final objectives (from our poster) use absolute times instead of the residence-time multiples in Milestone 1, as our fallback plan allowed.</p>
+    <p class="sub">The firmware computes every metric on the board (<code>test reg</code>, <code>test dist</code>, <code>step X</code>, <code>noise A</code>). <strong>The reactor was disassembled before we logged these tests, so we have no hardware measurements.</strong> The last column shows what the simulation below predicts, with clearly assumed plant parameters.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark table">
     <table class="bench">
       <thead>
-        <tr><th scope="col">Objective</th><th scope="col">Metric</th><th scope="col">Target</th><th scope="col">Measured (hardware)</th><th scope="col">Status</th></tr>
+        <tr><th scope="col">Objective</th><th scope="col">Metric</th><th scope="col">Target</th><th scope="col">Hardware</th><th scope="col">Simulated (PI, model)</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Steady-state regulation</th><td>Mean and RMS error holding pH 6.0 against a constant base feed, rolling 5-min window</td><td>|mean error| &lt; 0.05 pH, RMS &lt; 0.10 pH</td><td class="todo">[TODO]</td><td><span class="st">Not yet reported</span></td></tr>
-        <tr><th scope="row">Disturbance rejection</th><td>Peak deviation and recovery time (back within &plusmn;0.1 pH, held 30 s) after stepping the base feed up 25%</td><td>Peak &lt; 0.5 pH, recovery within 10 min</td><td class="todo">[TODO]</td><td><span class="st">Not yet reported</span></td></tr>
-        <tr><th scope="row">Setpoint response <span class="upd">(Milestone 1 only)</span></th><td>Settling to &plusmn;0.1 pH; overshoot (steps 5.0&rarr;5.5, 6.0&rarr;6.5)</td><td>Settle within 2 residence times, overshoot &lt; 0.2 pH</td><td class="todo">[TODO]</td><td><span class="st">Not in final objectives [TODO: confirm]</span></td></tr>
-        <tr><th scope="row">Noise robustness</th><td>RMS error of the true pH, with vs. without &plusmn;0.1 pH random noise injected into the reading the controller sees</td><td>&lt; 50% increase in RMS error</td><td class="todo">[TODO]</td><td><span class="st">Not yet reported</span></td></tr>
-        <tr><th scope="row">Repeatability <span class="upd">(Milestone 1 only)</span></th><td>Spread of each metric over 3 trials</td><td>&lt; 20% of the mean</td><td class="todo">[TODO]</td><td><span class="st">Not in final objectives [TODO: confirm]</span></td></tr>
+        <tr><th scope="row">Steady-state regulation</th><td>Mean and RMS error at pH 6.0 against a constant base feed (2 min settled, then 10 min recorded)</td><td>|mean| &lt; 0.05 pH, RMS &lt; 0.10 pH</td><td><span class="st">Not tested</span></td><td id="simb-reg" class="sim-cell">computing...</td></tr>
+        <tr><th scope="row">Disturbance rejection</th><td>Peak deviation; recovery back within &plusmn;0.1 pH (held 30 s) after the base feed steps up 25%</td><td>Peak &lt; 0.5 pH, recovery &lt; 10 min</td><td><span class="st">Not tested</span></td><td id="simb-dist" class="sim-cell">computing...</td></tr>
+        <tr><th scope="row">Setpoint response</th><td>Overshoot and settling (&plusmn;0.1 held 30 s), step 6.0&rarr;6.5</td><td>Overshoot &lt; 0.2 pH, settle within 2 residence times</td><td><span class="st">Not tested</span></td><td id="simb-step" class="sim-cell">computing...</td></tr>
+        <tr><th scope="row">Noise robustness</th><td>RMS error of the true pH with &plusmn;0.1 pH noise injected into the reading the controller sees</td><td>&lt; 50% RMS increase</td><td><span class="st">Not tested</span></td><td id="simb-noise" class="sim-cell">computing...</td></tr>
+        <tr><th scope="row">Repeatability</th><td>Spread of each metric over 3 trials (<code>run N</code>)</td><td>&lt; 20% of the mean</td><td><span class="st">Not tested</span></td><td class="sim-cell">Not meaningful in a deterministic model</td></tr>
       </tbody>
     </table>
     </div>
-    <p class="note">Full plots, trial counts, and analysis are in the <a href="assets/report/ECE155_CSTR_Final_Report.pdf">final report</a>. [TODO: add section numbers, e.g. "Section 7".]</p>
+
+    <h2 class="mt">Simulation: how it would have behaved</h2>
+    <p class="sim-badge">Simulated, not measured</p>
+    <p class="sub">The controller below is our firmware logic, ported line by line: 10-bit ADC readings averaged over 2 s, noise injected after averaging, the PI update with anti-windup, time-proportioned pump pulses, and the same test metrics. The reactor is a model, and every plant number is an assumption you can change.</p>
+    <div class="sim-tabs" role="tablist" aria-label="Simulation scenario">
+      <button type="button" role="tab" aria-selected="true" data-s="dist">Disturbance rejection</button>
+      <button type="button" role="tab" aria-selected="false" data-s="noise">Noise robustness</button>
+      <button type="button" role="tab" aria-selected="false" data-s="step">Setpoint step</button>
+    </div>
+    <p class="small" id="sim-info" aria-live="polite"></p>
+    <div id="sim-chart" class="sim-chart" role="img" aria-label="Simulated pH and acid duty over time for the selected scenario. The numbers are in the table below the chart."></div>
+    <div id="sim-metrics" aria-live="polite"></div>
+    <details class="sim-details">
+      <summary>Model assumptions and controller settings</summary>
+      <div class="sim-params" id="sim-params"></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="sim-reset">Reset to defaults</button>
+    </details>
+    <p class="note"><strong>Model:</strong> a perfectly mixed tank at constant volume (the overflow), tracking total acetate, total carbonate, and sodium. pH comes from the charge balance with pK<sub>a</sub> 4.76 (acetic acid), 6.35 and 10.33 (carbonic acid) at 25 &deg;C. The probe is a first-order lag plus dead time. CO&#8322; escaping as bubbles is ignored, temperature is constant, and the flows and concentrations were never measured. Treat the curves as how the control logic behaves on a reasonable plant, not as results from our reactor.</p>
+    <p class="note">Full analysis is in the <a href="assets/report/ECE155_CSTR_Final_Report.pdf">final report</a>. [TODO: add section numbers, e.g. "Section 7".]</p>
   </div>
 </section>
 
@@ -303,23 +321,58 @@
 <section id="firmware" class="band">
   <div class="wrap">
     <h2>Firmware</h2>
-    <p class="sub">The Nano runs <code>ph_cstr_controller.ino</code> and takes commands over USB serial at 115200 baud.</p>
+    <p class="sub">The Nano runs <a href="assets/firmware/ph_cstr_controller.ino" download><code>ph_cstr_controller.ino</code></a> (download) and takes commands over USB serial at 115200 baud. It logs one CSV line per second.</p>
     <div class="fw-grid">
       <div>
-        <h3>Control loop excerpt</h3>
-        <pre><code class="language-cpp">// [TODO: paste the PI control-loop excerpt from ph_cstr_controller.ino]</code></pre>
+        <h3>The control update (every 10 s window)</h3>
+        <pre><code class="language-cpp">void controlUpdate(unsigned long now) {
+  float e = phSeen - setpoint;              // + means too basic -&gt; needs acid
+
+  if (mode == M_PICTRL) {
+    P = kp * e;
+    float Inew = constrain(I + ki * e * winS, 0.0, uMax);
+    float uTry = P + Inew;
+    // anti-windup: don&#x27;t integrate further into saturation
+    bool windup = (uTry &gt; uMax &amp;&amp; e &gt; 0) || (uTry &lt; 0 &amp;&amp; e &lt; 0);
+    if (!windup) I = Inew;
+    u = constrain(P + I, 0.0, uMax);
+    uFilt += 0.1 * (u - uFilt);             // running estimate of steady-state duty
+
+    if (u &gt;= uMax - 0.001) {
+      if (satSince == 0) satSince = now ? now : 1;
+      else if (now - satSince &gt;= SAT_FAULT_S * 1000UL) {
+        enterFault(F(&quot;ACID AT MAX TOO LONG&quot;));
+        return;
+      }
+    } else {
+      satSince = 0;
+    }
+  } else if (mode == M_OPEN) {
+    P = 0;
+    u = constrain(openDuty, 0.0, uMax);
+  } else if (mode == M_BANG) {
+    P = 0;
+    u = (e &gt; BANG_DEADBAND) ? bangDuty : 0.0;
+  }
+
+  onMs = (unsigned long)(u * winS * 1000.0);
+  if (onMs &lt; MIN_ON_MS) onMs = 0;
+  winStart = now;
+  acidSet(onMs &gt; 0);
+}</code></pre>
       </div>
       <div>
-        <h3>Serial commands (from our Demo Day sheet)</h3>
+        <h3>Serial commands</h3>
         <dl class="cmds">
-          <div><dt><code>sp 6.0</code></dt><dd>Set the target pH</dd></div>
-          <div><dt><code>mode pi</code></dt><dd>Start PI control</dd></div>
-          <div><dt><code>enterph</code> / <code>calph</code> / <code>exitph</code></dt><dd>Two-point probe calibration in pH 7 and pH 4 buffers</dd></div>
-          <div><dt><code>test dist</code></dt><dd>Record peak deviation and recovery time after a disturbance</dd></div>
-          <div><dt><code>noise 0.1</code></dt><dd>Inject &plusmn;0.1 pH noise into the reading (<code>noise 0</code> turns it off)</dd></div>
-          <div><dt><code>status</code></dt><dd>Print the current state</dd></div>
-          <div><dt><code>stop</code> / <code>clear</code></dt><dd>Emergency stop; clear a FAULT</dd></div>
+          <div><dt><code>mode pi|open|bang|off</code></dt><dd>Choose the controller (<code>stop</code> = off)</dd></div>
+          <div><dt><code>sp 6.0</code> / <code>step 6.5</code></dt><dd>Set the target pH; <code>step</code> also starts a settling test</dd></div>
+          <div><dt><code>kp</code> <code>ki</code> <code>win</code> <code>iset</code></dt><dd>Gains, window length, and integral preload</dd></div>
+          <div><dt><code>test reg</code> / <code>test dist</code></dt><dd>Regulation and disturbance tests, scored on the board</dd></div>
+          <div><dt><code>noise 0.1</code></dt><dd>Add &plusmn;0.1 pH noise to what the controller sees</dd></div>
+          <div><dt><code>enterph</code> / <code>calph</code> / <code>exitph</code></dt><dd>Two-point calibration in pH 7 and pH 4 buffers, pump forced off</dd></div>
+          <div><dt><code>status</code> / <code>clear</code></dt><dd>Print parameters; clear a FAULT</dd></div>
         </dl>
+        <p class="small">Safety: a FAULT stops the pump if pH reads below 2 or above 12, or if PI sits at 100% acid for 15 minutes (empty reservoir).</p>
       </div>
     </div>
   </div>
@@ -336,7 +389,7 @@
     </div>
     <p class="small">All three members split the component testing and wired the integrated circuit together. [TODO: update with final contributions to match the report.]</p>
     <h3 class="mt-sm">Acknowledgments</h3>
-    <p>Thanks to the ECE 155 course staff, the Active Learning Labs (ALL) for lab access and support, and the REEF for 3D printing. [TODO: add anyone else, and any datasheets or code you relied on.]</p>
+    <p>Thanks to the ECE 155 course staff, the Active Learning Labs (ALL) for lab access and support, and the REEF for 3D printing. Our firmware uses the SSD1306Ascii library by Bill Greiman and the OneWire library by Paul Stoffregen, and stores calibration in the same format as the DFRobot pH library.</p>
   </div>
 </section>
 </main>
@@ -348,8 +401,9 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=4" defer></script>
-<script type="module" src="js/viewer.js?v=4"></script>
+<script src="js/main.js?v=6" defer></script>
+<script src="js/sim.js?v=6" defer></script>
+<script type="module" src="js/viewer.js?v=6"></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-c.min.js" defer></script>
