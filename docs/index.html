@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.1.0/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.1.0/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -53,8 +53,8 @@
       </div>
     </div>
     <figure class="hero-fig">
-      <img src="assets/img/tank-cad.jpg" width="1337" height="1170" alt="CAD render of the open reactor bowl from above, showing the lid lifted off, the stirring shaft, a bearing, and purple O-ring gaskets at the base.">
-      <figcaption>CAD model of the reactor tank and stirrer assembly (Milestone 2, Fig. 4).</figcaption>
+      <img src="assets/img/device-front.jpg" width="1201" height="1600" alt="The finished reactor: a tan 3D-printed bowl with a blue lid, a stirrer motor tower, pH and temperature probes through the lid, and feed bottles connected by tubing.">
+      <figcaption>The finished reactor on the bench.</figcaption>
     </figure>
   </div>
 </section>
@@ -71,7 +71,7 @@
       </div>
       <div>
         <h3>The reactor is slow and delayed</h3>
-        <p>New liquid takes time to mix through the tank, and the probe measures only one spot and responds over several seconds. Our plan treats it as a first-order lag with a delay. [TODO: confirm the model used in the report.]</p>
+        <p>New liquid takes time to mix through the tank, and the probe measures only one spot and responds over several seconds. Over a few residence times the tank behaves like a first-order system.</p>
       </div>
       <div>
         <h3>Conditions keep changing</h3>
@@ -195,9 +195,14 @@
   <div class="wrap pcb-grid">
     <div class="prose">
       <h2>Custom carrier PCB</h2>
-      <p>The Arduino Nano sits on a carrier board we designed. The 12 V rail powers the pumps and stirrer, and a 5 V buck converter powers the Nano and low-voltage electronics.</p>
-      <p>[TODO: one or two sentences on the PCB design, such as the tool used, layers, connectors, and what changed from the breadboard.]</p>
+      <p>The Arduino Nano plugs into our "pH CSTR Carrier Board". A screw terminal takes 12 V in, and an on-board 5 V buck converter powers the Nano and low-voltage parts.</p>
+      <p>Keyed connectors replace the breadboard wiring: the pH signal board (A0), the DS18B20 temperature probe with its 4.75 k&Omega; pull-up (D2), the OLED over I&sup2;C, and PWM plus 12 V outputs for the base pump (D9), acid pump (D10), and stirrer (D6) driver modules.</p>
       <button type="button" class="btn" id="show-pcb">View the PCB in 3D</button>
+    </div>
+    <div class="pcb-figs">
+      <figure><img loading="lazy" src="assets/img/pcb-schematic.png" width="1072" height="842" alt="Schematic of the pH CSTR Carrier Board: power input, 5 V buck, Arduino Nano, OLED header, temperature sensor and pH board connectors, and PWM and 12 V connectors for the base pump, acid pump, and stirrer modules."><figcaption>Schematic</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/pcb-layout.png" width="922" height="618" alt="2D PCB layout with red top and blue bottom copper traces connecting the Nano footprint to the labeled connectors."><figcaption>2D layout</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/pcb-3d.jpg" width="1131" height="826" alt="3D render of the green carrier board with the Arduino Nano, buck converter header, capacitors, screw terminal, and labeled connectors for base, acid, stirrer, pH, temp, and OLED."><figcaption>3D render</figcaption></figure>
     </div>
   </div>
 </section>
@@ -215,12 +220,14 @@
       <article class="ctrl ctrl-main">
         <h3>PI control (final)</h3>
         <p class="tag">Runs on hardware &middot; continuous reactor</p>
-        <p>Each control window, the controller compares measured pH with the setpoint and sets the vinegar pump's on-fraction. If pH is above target it adds more acid; the integral term removes the steady offset caused by the continuous base feed. Our design called for a control window longer than the probe delay and conservative gains. [TODO: confirm final tuning.]</p>
+        <p>Each control window, the controller compares measured pH with the setpoint and sets the vinegar pump's on-fraction. If pH is above target it adds more acid; the integral term removes the steady offset caused by the continuous base feed. Anti-windup stops the integral from growing while the pump is fully on or fully off.</p>
+        <p class="eq">e = pH &minus; pH<sub>sp</sub><br>u = K<sub>p</sub>e + K<sub>i</sub>&Sigma;e&Delta;t<br>0 &le; u &le; 1</p>
+        <p class="small">The acid pump then runs for u &times; 10 s in each 10 s window.</p>
         <dl class="params">
           <div><dt>Kp</dt><dd>[TODO]</dd></div>
           <div><dt>Ki</dt><dd>[TODO]</dd></div>
-          <div><dt>Control window</dt><dd>[TODO] s</dd></div>
-          <div><dt>Sample rate</dt><dd>[TODO]</dd></div>
+          <div><dt>Control window</dt><dd>10 s</dd></div>
+          <div><dt>pH averaging</dt><dd>2 s</dd></div>
         </dl>
         <p class="small">Demo Day commands: <code>sp 6.0</code>, <code>iset 0.35</code>, <code>mode pi</code>. If pH oscillated, the fallback was <code>kp 0.3</code>. [TODO: explain what <code>iset</code> sets.]</p>
       </article>
@@ -233,18 +240,18 @@
     </div>
 
     <h2 class="mt">Benchmark against our objectives</h2>
-    <p class="sub">Every objective is evaluated by a physical experiment on the reactor; nothing here is simulated. The noise test injects noise into the pH reading in software, on hardware. Original targets were tentative (Milestone 1). The Demo Day targets used absolute times instead of residence-time multiples, as our fallback plan allowed.</p>
+    <p class="sub">Every objective is evaluated by a physical experiment on the reactor; nothing here is simulated. The noise test injects noise into the pH reading in software, on hardware. All metrics are computed live on the Arduino, shown on the OLED, and logged over serial. The final objectives (from our poster) use absolute times instead of the residence-time multiples in Milestone 1, as our fallback plan allowed.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark table">
     <table class="bench">
       <thead>
         <tr><th scope="col">Objective</th><th scope="col">Metric</th><th scope="col">Target</th><th scope="col">Measured (hardware)</th><th scope="col">Status</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Steady-state regulation</th><td>Mean and RMS error at setpoint</td><td>Mean &lt; 0.05 pH, RMS &lt; 0.1 pH (10 min, M1)<br><span class="upd">Demo Day: RMS &lt; 0.10 pH over 5 min</span></td><td class="todo">[TODO]</td><td><span class="st">Not yet reported</span></td></tr>
-        <tr><th scope="row">Disturbance rejection</th><td>Peak deviation; recovery to &plusmn;0.1 pH after a +25% feed step</td><td>Peak &lt; 0.5 pH, recover within 2 residence times (M1)<br><span class="upd">Demo Day: peak &lt; 0.5 pH, recovery &lt; 10 min (base +25%)</span></td><td class="todo">[TODO]</td><td><span class="st">Not yet reported</span></td></tr>
-        <tr><th scope="row">Setpoint response</th><td>Settling to &plusmn;0.1 pH; overshoot (steps 5.0&rarr;5.5, 6.0&rarr;6.5)</td><td>Settle within 2 residence times, overshoot &lt; 0.2 pH</td><td class="todo">[TODO]</td><td><span class="st">Not yet reported</span></td></tr>
-        <tr><th scope="row">Noise robustness</th><td>RMS error with &plusmn;0.1 pH software-injected noise</td><td>RMS increase &lt; 50% vs. no noise</td><td class="todo">[TODO]</td><td><span class="st">Not yet reported</span></td></tr>
-        <tr><th scope="row">Repeatability</th><td>Spread of each metric over 3 trials</td><td>&lt; 20% of the mean</td><td class="todo">[TODO]</td><td><span class="st">Not yet reported</span></td></tr>
+        <tr><th scope="row">Steady-state regulation</th><td>Mean and RMS error holding pH 6.0 against a constant base feed, rolling 5-min window</td><td>|mean error| &lt; 0.05 pH, RMS &lt; 0.10 pH</td><td class="todo">[TODO]</td><td><span class="st">Not yet reported</span></td></tr>
+        <tr><th scope="row">Disturbance rejection</th><td>Peak deviation and recovery time (back within &plusmn;0.1 pH, held 30 s) after stepping the base feed up 25%</td><td>Peak &lt; 0.5 pH, recovery within 10 min</td><td class="todo">[TODO]</td><td><span class="st">Not yet reported</span></td></tr>
+        <tr><th scope="row">Setpoint response <span class="upd">(Milestone 1 only)</span></th><td>Settling to &plusmn;0.1 pH; overshoot (steps 5.0&rarr;5.5, 6.0&rarr;6.5)</td><td>Settle within 2 residence times, overshoot &lt; 0.2 pH</td><td class="todo">[TODO]</td><td><span class="st">Not in final objectives [TODO: confirm]</span></td></tr>
+        <tr><th scope="row">Noise robustness</th><td>RMS error of the true pH, with vs. without &plusmn;0.1 pH random noise injected into the reading the controller sees</td><td>&lt; 50% increase in RMS error</td><td class="todo">[TODO]</td><td><span class="st">Not yet reported</span></td></tr>
+        <tr><th scope="row">Repeatability <span class="upd">(Milestone 1 only)</span></th><td>Spread of each metric over 3 trials</td><td>&lt; 20% of the mean</td><td class="todo">[TODO]</td><td><span class="st">Not in final objectives [TODO: confirm]</span></td></tr>
       </tbody>
     </table>
     </div>
@@ -262,16 +269,28 @@
     </div>
     <p class="small">Earlier clip: <a href="[link removed]">first integrated dosing demo (Milestone 2, Google Drive)</a>.</p>
 
+    <h3 class="mt-sm">The finished reactor</h3>
+    <ul class="gallery">
+      <li class="g-tall"><button type="button" class="g-btn"><img loading="lazy" src="assets/img/device-front.jpg" width="1201" height="1600" alt="The finished reactor on a lab table: a tan 3D-printed bowl with a blue printed lid, the stirrer motor in a blue tower, the pH probe and temperature probe through the lid, a water bottle and a jug of feed solution connected by tubing, and the laptop behind."></button><p>The finished reactor with its feed reservoirs and the laptop used for logging.</p></li>
+      <li class="g-tall"><button type="button" class="g-btn"><img loading="lazy" src="assets/img/device-bench.jpg" width="1201" height="1600" alt="The reactor beside its open white electronics enclosure, which holds the green custom PCB and two blue control knobs, with tubing running to the feed bottles."></button><p>Reactor and electronics enclosure on the bench.</p></li>
+      <li class="g-tall"><button type="button" class="g-btn"><img loading="lazy" src="assets/img/device-electronics.jpg" width="1201" height="1600" alt="Close view of the blue lid and stirrer tower, with the open enclosure behind showing the custom PCB, pump driver modules, and two knobs."></button><p>Close-up of the lid, stirrer tower, and the custom PCB in its enclosure.</p></li>
+      <li class="g-wide"><button type="button" class="g-btn"><img loading="lazy" src="assets/img/cad-assembly.jpg" width="1297" height="987" alt="CAD render of the full system: the bowl reactor with a slotted lid, stirrer tower, probe ports, and the electronics enclosure with two knobs and a display window."></button><p>CAD assembly: reactor and electronics enclosure.</p></li>
+      <li><button type="button" class="g-btn"><img loading="lazy" src="assets/img/cad-section.jpg" width="930" height="901" alt="CAD section view of the reactor showing the motor in its tower, the coupler, the shaft running down to the impeller, and the bearing and gaskets at the bottom."></button><p>Section view: motor, coupler, shaft, impeller, and bottom bearing.</p></li>
+      <li><button type="button" class="g-btn"><img loading="lazy" src="assets/img/cad-enclosure.jpg" width="1052" height="947" alt="CAD render of the open enclosure with the custom PCB, Arduino Nano, two peristaltic pumps, two driver modules, the OLED, and two knobs."></button><p>Enclosure layout with the PCB, pumps, and driver modules.</p></li>
+      <li class="g-wide"><button type="button" class="g-btn"><img loading="lazy" src="assets/img/poster.jpg" width="1600" height="1201" alt="Our Demo Day poster on a whiteboard, with the PCB schematic and layout, control objectives, team, motivation, loop diagrams, and 3D files."></button><p>Our Demo Day poster.</p></li>
+      <li class="g-wide"><button type="button" class="g-btn"><img loading="lazy" src="assets/img/final-block-diagram.png" width="1200" height="732" alt="Final block diagram: setpoint and summing junction, PI controller on the Arduino Nano, acid pump, 2 L CSTR with a constant base feed disturbance, pH probe, filter and calibration with DS18B20 temperature compensation, and software test-noise injection in the feedback path."></button><p>Final block diagram (poster).</p></li>
+      <li><button type="button" class="g-btn"><img loading="lazy" src="assets/img/final-hardware-loop.png" width="1150" height="720" alt="Final hardware loop: base reservoir and pump at a constant rate, MOSFET-switched acid pump on pin D10 controlled by the Nano, stirrer, DS18B20, pH probe, overflow to a waste container."></button><p>Final hardware loop (poster).</p></li>
+    </ul>
+    <h3 class="mt-sm">Earlier milestones</h3>
     <ul class="gallery">
       <li class="g-wide"><button type="button" class="g-btn"><img loading="lazy" src="assets/img/cup-dosing-demo.jpg" width="1206" height="668" alt="Breadboard with Arduino Nano and OLED, a peristaltic pump, a pH probe in a paper cup, and a second cup of solution on the bench."></button><p>First integrated demo: Nano, OLED, pump, and pH probe dosing into a cup (Milestone 2).</p></li>
       <li class="g-tall"><button type="button" class="g-btn"><img loading="lazy" src="assets/img/oled-target-reached.jpg" width="1536" height="2048" alt="Close-up of the OLED on a breadboard reading TARGET REACHED, with the Arduino Nano below it."></button><p>OLED after the threshold test reached its target (Milestone 2, Fig. 5).</p></li>
       <li class="g-tall"><button type="button" class="g-btn"><img loading="lazy" src="assets/img/breadboard-buck.jpg" width="1536" height="2048" alt="Top-down view of a breadboard with the Arduino Nano, a buck converter, a 12 V barrel-jack lead, and the sensor cable."></button><p>Breadboard prototype with the 5 V buck converter and 12 V input.</p></li>
       <li><button type="button" class="g-btn"><img loading="lazy" src="assets/img/tank-sketch.jpg" width="1172" height="1150" alt="Hand-drawn sketch of the reactor: bowl, lid with gaskets, motor on top, shaft and bearing, impeller, pH tubes, spillover, and the control box with knobs and screen."></button><p>Early concept sketch of the tank (Milestone 2, Fig. 3).</p></li>
       <li><button type="button" class="g-btn"><img loading="lazy" src="assets/img/m1-hardware-loop.png" width="1344" height="928" alt="Diagram of the earlier hardware loop: Arduino PI controller driving a MOSFET-switched base pump into a 2 L CSTR, with an acid feed, stirrer, temperature sensor, pH probe and overflow to waste."></button><p>Earlier architecture (Milestones 1-3): base pump controlled, acid constant.</p></li>
-      <li><button type="button" class="g-btn"><img loading="lazy" src="assets/img/m1-block-diagram.png" width="1348" height="824" alt="Earlier block diagram: setpoint, summing junction, PI controller, base pump, CSTR, pH probe, filter and temperature compensation in the feedback path."></button><p>Earlier block diagram (Milestone 1). Superseded by the loop above.</p></li>
+      <li><button type="button" class="g-btn"><img loading="lazy" src="assets/img/m1-block-diagram.png" width="1348" height="824" alt="Earlier block diagram: setpoint, summing junction, PI controller, base pump, CSTR, pH probe, filter and temperature compensation in the feedback path."></button><p>Earlier block diagram (Milestone 1). Superseded by the final loop.</p></li>
       <li class="g-wide"><button type="button" class="g-btn"><img loading="lazy" src="assets/img/m1-wiring-logic.jpg" width="960" height="540" alt="Wiring logic diagram: 12 V supply to two motor drivers (stirrer, acid pump) and a PWM MOSFET module (base pump); buck converter powering the Arduino, OLED, pH and temperature sensors."></button><p>Wiring logic from Milestone 1 (earlier pump assignment).</p></li>
     </ul>
-    <p class="note">[TODO: photos of the final assembled reactor and the custom PCB.]</p>
   </div>
   <dialog id="lightbox" aria-label="Enlarged image">
     <button type="button" class="lb-close" aria-label="Close">Close</button>
@@ -329,8 +348,8 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=3" defer></script>
-<script type="module" src="js/viewer.js?v=3"></script>
+<script src="js/main.js?v=4" defer></script>
+<script type="module" src="js/viewer.js?v=4"></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-c.min.js" defer></script>

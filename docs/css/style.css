@@ -179,3 +179,9 @@ pre code { background: none; padding: 0; }
 .fw-grid > div, .ctrl-grid > *, .diagram-layout > * { min-width: 0; }
 #firmware pre[class*="language-"] { overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
 @media (max-width: 760px) { .viewer { height: 50vh; min-height: 300px; } }
+.eq { font-family: var(--mono); font-size: .95rem; background: var(--bg-2); border-radius: var(--r-sm); padding: 10px 12px; overflow-x: auto; }
+.pcb-figs { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 18px; align-items: start; }
+.pcb-figs figure { margin: 0; }
+.pcb-figs img { border-radius: var(--r); border: 1px solid var(--line); background: #fff; }
+@media (max-width: 860px) { .pcb-figs { grid-template-columns: 1fr; } }
+.hero-fig img { max-height: 72vh; width: auto; margin: 0 auto; }
