@@ -33,7 +33,7 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a90, 1.6));
 const key = new THREE.DirectionalLight(0xffffff, 2.0); key.position.set(1, 2, 1.5); scene.add(key);
 const fill = new THREE.DirectionalLight(0xffffff, 0.7); fill.position.set(-1.5, 0.5, -1); scene.add(fill);
 
-const controls = new OrbitControls(camera, labelRenderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 
 let current = null, home = null, homeTarget = new THREE.Vector3(), token = 0;
