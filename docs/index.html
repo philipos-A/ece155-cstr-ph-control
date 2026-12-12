@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.1.0/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.1.0/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -71,7 +71,7 @@
       </div>
       <div>
         <h3>The reactor is slow and delayed</h3>
-        <p>New liquid takes time to mix through the tank, and the probe measures only one spot and responds over several seconds. We modeled it as a first-order lag with a delay.</p>
+        <p>New liquid takes time to mix through the tank, and the probe measures only one spot and responds over several seconds. Our plan treats it as a first-order lag with a delay. [TODO: confirm the model used in the report.]</p>
       </div>
       <div>
         <h3>Conditions keep changing</h3>
@@ -156,7 +156,7 @@
 <section id="models" class="band">
   <div class="wrap">
     <h2>3D models</h2>
-    <p class="sub">Every printed part, straight from our CAD exports. Drag to orbit, scroll or pinch to zoom, right-drag to pan.</p>
+    <p class="sub">Our CAD parts, from the STL exports. Drag to orbit, scroll or pinch to zoom, right-drag to pan.</p>
     <div class="viewer-bar">
       <label for="model-select">Model</label>
       <select id="model-select">
@@ -195,7 +195,7 @@
   <div class="wrap pcb-grid">
     <div class="prose">
       <h2>Custom carrier PCB</h2>
-      <p>The Arduino Nano sits on a carrier board we designed. It brings the sensor, pump, stirrer, and display connections onto one board instead of a breadboard. The 12 V rail powers the pumps and stirrer, and a 5 V buck converter powers the Nano and low-voltage electronics.</p>
+      <p>The Arduino Nano sits on a carrier board we designed. The 12 V rail powers the pumps and stirrer, and a 5 V buck converter powers the Nano and low-voltage electronics.</p>
       <p>[TODO: one or two sentences on the PCB design, such as the tool used, layers, connectors, and what changed from the breadboard.]</p>
       <button type="button" class="btn" id="show-pcb">View the PCB in 3D</button>
     </div>
@@ -215,7 +215,7 @@
       <article class="ctrl ctrl-main">
         <h3>PI control (final)</h3>
         <p class="tag">Runs on hardware &middot; continuous reactor</p>
-        <p>Each control window, the controller compares measured pH with the setpoint and sets the vinegar pump's on-fraction. If pH is above target it adds more acid; the integral term removes the steady offset caused by the continuous base feed. The control window was set longer than the probe delay, and the gains were tuned conservatively.</p>
+        <p>Each control window, the controller compares measured pH with the setpoint and sets the vinegar pump's on-fraction. If pH is above target it adds more acid; the integral term removes the steady offset caused by the continuous base feed. Our design called for a control window longer than the probe delay and conservative gains. [TODO: confirm final tuning.]</p>
         <dl class="params">
           <div><dt>Kp</dt><dd>[TODO]</dd></div>
           <div><dt>Ki</dt><dd>[TODO]</dd></div>
@@ -329,8 +329,8 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=2" defer></script>
-<script type="module" src="js/viewer.js?v=2"></script>
+<script src="js/main.js?v=3" defer></script>
+<script type="module" src="js/viewer.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-c.min.js" defer></script>
