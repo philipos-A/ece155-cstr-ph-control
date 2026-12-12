@@ -95,21 +95,19 @@
           </defs>
           <!-- wires -->
           <g class="wire" marker-end="url(#arr)">
-            <line x1="20" y1="170" x2="68" y2="170"/>
             <line x1="102" y1="170" x2="138" y2="170"/>
             <line x1="298" y1="170" x2="338" y2="170"/>
             <line x1="498" y1="170" x2="548" y2="170"/>
             <polyline points="700,170 735,170 735,330 618,330" fill="none"/>
             <polyline points="458,330 85,330 85,190" fill="none"/>
             <line x1="623" y1="88" x2="623" y2="140"/>
-            <line x1="623" y1="40" x2="623" y2="40"/>
           </g>
-          <text x="22" y="158" class="lbl">r: pH setpoint</text>
+          <text x="90" y="134" class="lbl">r</text>
           <text x="104" y="158" class="lbl">e</text>
-          <text x="302" y="158" class="lbl">u: duty</text>
+          <text x="312" y="158" class="lbl">u</text>
           <text x="502" y="158" class="lbl">acid</text>
           <text x="706" y="158" class="lbl">y: pH</text>
-          <text x="92" y="318" class="lbl">y&#8344;: measured pH</text>
+          <text x="92" y="292" class="lbl">y&#8344;</text>
           <circle cx="85" cy="170" r="16" class="sum"/>
           <text x="66" y="200" class="lbl">&#8722;</text><text x="62" y="160" class="lbl">+</text>
 
@@ -132,13 +130,14 @@
           <g class="blk dist" tabindex="0" role="button" data-k="stirrer" aria-label="Stirrer: explain">
             <rect x="340" y="30" width="158" height="58" rx="10"/><text x="419" y="54">Stirrer</text><text x="419" y="72" class="s">constant speed</text>
           </g>
-          <line x1="498" y1="59" x2="540" y2="59" class="wire dash"/>
+          <polyline points="419,88 419,116 580,116 580,138" class="wire dash" marker-end="url(#arr)"/>
           <g class="blk" tabindex="0" role="button" data-k="sensor" aria-label="pH sensor: explain">
             <rect x="460" y="300" width="158" height="60" rx="10"/><text x="539" y="325">pH probe</text><text x="539" y="343" class="s">SEN0161-V2 + board</text>
           </g>
           <g class="blk" tabindex="0" role="button" data-k="filter" aria-label="Filter and calibration: explain">
             <rect x="160" y="300" width="170" height="60" rx="10"/><text x="245" y="325">Filter + calibrate</text><text x="245" y="343" class="s">in firmware</text>
           </g>
+          <line x1="219" y1="202" x2="219" y2="226" class="wire" marker-end="url(#arr)"/>
           <g class="blk" tabindex="0" role="button" data-k="display" aria-label="OLED display: explain">
             <rect x="160" y="226" width="170" height="44" rx="10"/><text x="245" y="253">OLED + serial log</text>
           </g>
@@ -199,9 +198,6 @@
       <p>The Arduino Nano sits on a carrier board we designed. It brings the sensor, pump, stirrer, and display connections onto one board instead of a breadboard. The 12 V rail powers the pumps and stirrer, and a 5 V buck converter powers the Nano and low-voltage electronics.</p>
       <p>[TODO: one or two sentences on the PCB design, such as the tool used, layers, connectors, and what changed from the breadboard.]</p>
       <button type="button" class="btn" id="show-pcb">View the PCB in 3D</button>
-    </div>
-    <div class="pcb-placeholder" id="pcb-placeholder" hidden>
-      <p><strong>3D PCB model coming soon.</strong> The STEP file could not be converted for the web viewer. [TODO: add a PCB render or photo.]</p>
     </div>
   </div>
 </section>

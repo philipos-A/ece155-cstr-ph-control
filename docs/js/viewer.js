@@ -46,7 +46,7 @@ function frame(obj) {
   const c = box.getCenter(new THREE.Vector3());
   obj.position.sub(c);
   const r = box.getSize(new THREE.Vector3()).length() / 2 || 1;
-  const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.05;
+  const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.8;
   camera.near = d / 100; camera.far = d * 100; camera.updateProjectionMatrix();
   camera.position.set(d * 0.6, d * 0.45, d * 0.65);
   controls.target.set(0, 0, 0); controls.update();
