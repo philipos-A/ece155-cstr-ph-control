@@ -9,3 +9,11 @@ Team: Philipos Alebachew, Karis Ka, Asaf Balaga.
 - CAD: STL parts and the PCB STEP file are in the repository root; web copies are in `docs/assets/models/`.
 
 Run locally: `cd docs && python3 -m http.server 8155`, then open http://localhost:8155/.
+
+## Public site (Cloudflare Pages)
+
+Main shareable link: https://phcstr.pages.dev (Cloudflare Pages project `phcstr`).
+GitHub Pages still serves the same files as a mirror.
+Cloudflare does not rebuild on push. After changing `docs/`, redeploy:
+
+    npx wrangler@4 pages deploy docs --project-name phcstr --branch main
