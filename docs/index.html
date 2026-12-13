@@ -264,14 +264,14 @@
     <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark table">
     <table class="bench">
       <thead>
-        <tr><th scope="col">Objective</th><th scope="col">Metric</th><th scope="col">Target</th><th scope="col">Hardware</th><th scope="col">Simulated (PI, model)</th></tr>
+        <tr><th scope="col">Objective</th><th scope="col">Metric</th><th scope="col">Target</th><th scope="col">Simulated (PI, model)</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Steady-state regulation</th><td>Mean and RMS error at pH 6.0 against a constant base feed (2 min settled, then 10 min recorded)</td><td>|mean| &lt; 0.05 pH, RMS &lt; 0.10 pH</td><td><span class="st">Not tested</span></td><td id="simb-reg" class="sim-cell">computing...</td></tr>
-        <tr><th scope="row">Disturbance rejection</th><td>Peak deviation; recovery back within &plusmn;0.1 pH (held 30 s) after the base feed steps up 25%</td><td>Peak &lt; 0.5 pH, recovery &lt; 2&tau;</td><td><span class="st">Not tested</span></td><td id="simb-dist" class="sim-cell">computing...</td></tr>
-        <tr><th scope="row">Setpoint response</th><td>Overshoot and settling (&plusmn;0.1 held 30 s), steps 5.0&rarr;5.5 and 6.0&rarr;6.5</td><td>Overshoot &lt; 0.2 pH, settling &lt; 2&tau;</td><td><span class="st">Not tested</span></td><td id="simb-step" class="sim-cell">computing...</td></tr>
-        <tr><th scope="row">Noise robustness</th><td>RMS error of the true pH with &plusmn;0.1 pH noise injected into the reading the controller sees</td><td>&lt; 50% RMS increase</td><td><span class="st">Not tested</span></td><td id="simb-noise" class="sim-cell">computing...</td></tr>
-        <tr><th scope="row">Repeatability</th><td>Sample standard deviation of each metric over 3 runs (<code>run N</code>)</td><td>&lt; 20% of the mean magnitude</td><td><span class="st">Not tested</span></td><td class="sim-cell">Not meaningful in a deterministic model</td></tr>
+        <tr><th scope="row">Steady-state regulation</th><td>Mean and RMS error at pH 6.0 against a constant base feed (2 min settled, then 10 min recorded)</td><td>|mean| &lt; 0.05 pH, RMS &lt; 0.10 pH</td><td id="simb-reg" class="sim-cell">computing...</td></tr>
+        <tr><th scope="row">Disturbance rejection</th><td>Peak deviation; recovery back within &plusmn;0.1 pH (held 30 s) after the base feed steps up 25%</td><td>Peak &lt; 0.5 pH, recovery &lt; 2&tau;</td><td id="simb-dist" class="sim-cell">computing...</td></tr>
+        <tr><th scope="row">Setpoint response</th><td>Overshoot and settling (&plusmn;0.1 held 30 s), steps 5.0&rarr;5.5 and 6.0&rarr;6.5</td><td>Overshoot &lt; 0.2 pH, settling &lt; 2&tau;</td><td id="simb-step" class="sim-cell">computing...</td></tr>
+        <tr><th scope="row">Noise robustness</th><td>RMS error of the true pH with &plusmn;0.1 pH noise injected into the reading the controller sees</td><td>&lt; 50% RMS increase</td><td id="simb-noise" class="sim-cell">computing...</td></tr>
+        <tr><th scope="row">Repeatability</th><td>Sample standard deviation of each metric over 3 runs (<code>run N</code>)</td><td>&lt; 20% of the mean magnitude</td><td class="sim-cell">Not meaningful in a deterministic model</td></tr>
       </tbody>
     </table>
     </div>
