@@ -238,7 +238,7 @@
           <div><dt>Control window</dt><dd>10 s</dd></div>
           <div><dt>pH averaging</dt><dd>10 &times; 200 ms</dd></div>
         </dl>
-        <p class="small">Firmware defaults (integral time K<sub>p</sub>/K<sub>i</sub> = 250 s). Our Demo Day plan used <code>iset 0.35</code> to preload the integral term so PI would start at 35% duty, with <code>kp 0.3</code> as the fallback if pH oscillated. Report Section 5.</p>
+        <p class="small">Firmware defaults (integral time K<sub>p</sub>/K<sub>i</sub> = 250 s). Our Demo Day plan used <code>iset 0.35</code> to preload the integral term so PI would start at 35% duty, with <code>kp 0.3</code> as the fallback if pH oscillated. Report Section V.</p>
       </article>
       <article class="ctrl">
         <h3>Open loop (<code>mode open</code>)</h3>
@@ -257,10 +257,10 @@
       <div><dt>RMS error</dt><dd>0.145 pH</dd></div>
       <div><dt>Spread (std. dev.)</dt><dd>0.017 pH</dd></div>
     </dl>
-    <p class="small">Every reading stayed below the target, so this shows a steady offset with little short-term variation. It does not show accuracy against a reference buffer or closed-loop behavior in the reactor. Report Section 7.1.</p>
+    <p class="small">Every reading stayed below the target, so this shows a steady offset with little short-term variation. It does not show accuracy against a reference buffer or closed-loop behavior in the reactor. Report Section VII-A.</p>
 
     <h2 class="mt">Benchmark against our objectives</h2>
-    <p class="sub">The final sketch runs every test on the board (<code>test reg</code>, <code>test dist</code>, <code>step X</code>, <code>noise A</code>). <strong>On Demo Day (December 8) the assembly on our custom PCB failed, and we could not isolate the fault in time. The PCB had not been tested on its own first. No continuous-flow test was completed.</strong> Report Sections 7.2 and 8.3. The last column is a supplementary simulation with assumed plant parameters, not a result.</p>
+    <p class="sub">The final sketch runs every test on the board (<code>test reg</code>, <code>test dist</code>, <code>step X</code>, <code>noise A</code>). <strong>On Demo Day (December 8) the assembly on our custom PCB failed, and we could not isolate the fault in time. The PCB had not been tested on its own first. No continuous-flow test was completed.</strong> Report Sections VII-B and VIII-C. The last column is a supplementary simulation with assumed plant parameters, not a result.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark table">
     <table class="bench">
       <thead>
@@ -293,7 +293,7 @@
       <button type="button" class="btn btn-ghost btn-sm" id="sim-reset">Reset to defaults</button>
     </details>
     <p class="note"><strong>Model:</strong> a perfectly mixed tank at constant volume (the overflow), tracking total acetate, total carbonate, and sodium. pH comes from the charge balance with pK<sub>a</sub> 4.76 (acetic acid), 6.35 and 10.33 (carbonic acid) at 25 &deg;C. The probe is a first-order lag plus dead time. CO&#8322; escaping as bubbles is ignored, temperature is constant, and the flows and concentrations were never measured. Treat the curves as how the control logic behaves on a reasonable plant, not as results from our reactor.</p>
-    <p class="note">The simulation is supplementary to the <a href="assets/report/ECE155_CSTR_Final_Report.pdf">final report</a>. Objectives are in report Section 3, modeling in Section 4, controller design in Section 5, and results in Section 7.</p>
+    <p class="note">The simulation is supplementary to the <a href="assets/report/ECE155_CSTR_Final_Report.pdf">final report</a>. Objectives are in report Section III, modeling in Section IV, controller design in Section V, and results in Section VII (the simulation is summarized in Section VII-D).</p>
   </div>
 </section>
 
